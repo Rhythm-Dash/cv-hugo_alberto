@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>
+      Hugo Gallego · CV Interactivo | Desarrollador Java/Android y Soporte IT
+    </title>
+    <meta
+      name="description"
+      content="CV interactivo de Hugo Gallego, Desarrollador de Aplicaciones Multiplataforma (DAM) con experiencia en Java, Android, soporte IT y movilidad Erasmus+ en Berlín."
+    />
+    <meta
+      name="keywords"
+      content="Hugo Gallego, desarrollador Java, Android, soporte IT, CV, portfolio, Erasmus+ Berlín"
+    />
+    <meta name="author" content="Hugo Alberto Gallego Crespo" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg-deep: #0d0a1a;
+        --bg-surface: #1a1435;
+        --bg-glass: rgba(26, 20, 53, 0.65);
+        --text-primary: #f5f3ff;
+        --text-secondary: #c4c0e6;
+        --accent-gold: #d4af37;
+        --accent-gold-glow: rgba(212, 175, 55, 0.4);
+        --accent-amethyst: #9d4edd;
+        --border-light: rgba(212, 175, 55, 0.2);
+        --transition-smooth: cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        --gradient-hero: linear-gradient(135deg, #9d4edd, #d4af37);
+      }
+
+      body {
+        background-color: var(--bg-deep);
+        color: var(--text-primary);
+        font-family: "Inter", sans-serif;
+        line-height: 1.5;
+        overflow-x: hidden;
+      }
+
+      .loader {
+        position: fixed;
+        inset: 0;
+        background: var(--bg-deep);
+        z-index: 1000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          opacity 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1),
+          visibility 0.8s;
+      }
+      .loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      .loader-content {
+        text-align: center;
+      }
+      .loader-circle {
+        width: 70px;
+        height: 70px;
+        border: 2px solid rgba(212, 175, 55, 0.2);
+        border-top-color: var(--accent-gold);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        margin: 0 auto 20px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .loader-text {
+        font-family: "JetBrains Mono", monospace;
+        letter-spacing: 2px;
+        color: var(--accent-gold);
+      }
+
+      .particles-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        opacity: 0.3;
+        pointer-events: none;
+      }
+
+      .navbar {
+        position: fixed;
+        top: 24px;
+        left: 24px;
+        right: 24px;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--bg-glass);
+        backdrop-filter: blur(12px);
+        border-radius: 80px;
+        padding: 8px 20px;
+        border: 1px solid var(--border-light);
+        transition: all 0.3s;
+      }
+      .logo {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 1.4rem;
+        background: var(--gradient-hero);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .nav-links {
+        display: flex;
+        gap: 8px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-weight: 500;
+        padding: 8px 20px;
+        border-radius: 40px;
+        transition: all 0.2s;
+        font-size: 0.9rem;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: var(--accent-gold);
+        color: var(--bg-deep);
+      }
+      .nav-actions {
+        display: flex;
+        gap: 12px;
+      }
+      .lang-selector {
+        display: flex;
+        gap: 6px;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 4px 8px;
+        border-radius: 40px;
+      }
+      .lang-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 1.4rem;
+        padding: 4px 6px;
+        border-radius: 30px;
+        transition: all 0.2s;
+        line-height: 1;
+      }
+      .lang-btn.active {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 4px var(--accent-gold));
+      }
+      .lang-btn img {
+        width: 24px;
+        height: 24px;
+        display: block;
+        border-radius: 2px;
+      }
+
+      .container {
+        max-width: 1300px;
+        margin: 0 auto;
+        padding: 0 32px;
+        position: relative;
+        z-index: 2;
+      }
+      section {
+        padding: 100px 0;
+      }
+      .section-badge {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        color: var(--accent-gold);
+        background: rgba(212, 175, 55, 0.1);
+        padding: 6px 16px;
+        border-radius: 40px;
+        margin-bottom: 20px;
+        border: 1px solid var(--border-light);
+      }
+      h2 {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 48px;
+      }
+      .gradient-text {
+        background: var(--gradient-hero);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding-top: 100px;
+      }
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 0.8fr;
+        gap: 60px;
+        align-items: center;
+        width: 100%;
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        line-height: 1.2;
+        margin-bottom: 20px;
+      }
+      .hero-role {
+        font-family: "JetBrains Mono", monospace;
+        color: var(--accent-gold);
+        margin-bottom: 20px;
+        font-size: 1rem;
+      }
+      .hero-desc {
+        color: var(--text-secondary);
+        margin-bottom: 32px;
+        max-width: 500px;
+      }
+      .btn-group {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 12px 28px;
+        border-radius: 40px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s var(--transition-smooth);
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        border: none;
+      }
+      .btn-primary {
+        background: var(--accent-gold);
+        color: var(--bg-deep);
+      }
+      .btn-outline {
+        background: transparent;
+        border: 1px solid var(--border-light);
+        color: var(--text-primary);
+      }
+      .hero-photo {
+        position: relative;
+        border-radius: 28px;
+        overflow: hidden;
+        aspect-ratio: 1 / 1;
+        max-width: 380px;
+        margin: 0 auto;
+        border: 2px solid var(--accent-gold);
+        box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.5);
+      }
+      .hero-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .scroll-indicator {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .mouse {
+        width: 26px;
+        height: 40px;
+        border: 2px solid var(--text-secondary);
+        border-radius: 20px;
+        position: relative;
+      }
+      .mouse::before {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 8px;
+        background: var(--accent-gold);
+        left: 50%;
+        top: 8px;
+        transform: translateX(-50%);
+        border-radius: 2px;
+        animation: scrollWheel 1.5s infinite;
+      }
+      @keyframes scrollWheel {
+        0% {
+          opacity: 1;
+          transform: translateX(-50%) translateY(0);
+        }
+        100% {
+          opacity: 0;
+          transform: translateX(-50%) translateY(12px);
+        }
+      }
+
+      .glass-card {
+        background: var(--bg-glass);
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-light);
+        border-radius: 28px;
+        padding: 32px;
+        transition: all 0.4s;
+        height: 100%;
+      }
+      .glass-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--accent-gold);
+        box-shadow: 0 20px 35px -12px var(--accent-gold-glow);
+      }
+
+      .about-elegant {
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+      }
+      .about-highlight {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 32px;
+        margin-bottom: 20px;
+      }
+      .about-feature {
+        text-align: center;
+        padding: 28px 20px;
+      }
+      .about-feature i {
+        font-size: 2.8rem;
+        margin-bottom: 20px;
+        color: var(--accent-gold);
+      }
+      .about-feature h3 {
+        font-size: 1.5rem;
+        margin-bottom: 12px;
+      }
+      .about-feature p {
+        color: var(--text-secondary);
+      }
+      .about-bio {
+        background: linear-gradient(
+          135deg,
+          rgba(157, 78, 221, 0.15),
+          rgba(212, 175, 55, 0.05)
+        );
+        border-left: 4px solid var(--accent-gold);
+      }
+      .about-bio p {
+        font-size: 1.1rem;
+        line-height: 1.7;
+        margin-bottom: 1rem;
+      }
+      .about-signature {
+        margin-top: 24px;
+        font-family: "JetBrains Mono", monospace;
+        color: var(--accent-gold);
+        text-align: right;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 32px;
+        margin-top: 32px;
+      }
+      .skill-tag {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.05);
+        padding: 8px 16px;
+        border-radius: 40px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        margin: 4px 6px 4px 0;
+        border: 0.5px solid rgba(255, 255, 255, 0.1);
+      }
+      .progress-bar {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        margin: 12px 0 8px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--accent-amethyst),
+          var(--accent-gold)
+        );
+        border-radius: 4px;
+        transition: width 1s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      }
+
+      .timeline {
+        position: relative;
+        padding-left: 40px;
+      }
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 12px;
+        top: 8px;
+        bottom: 8px;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          var(--accent-gold),
+          var(--accent-amethyst),
+          transparent
+        );
+      }
+      .timeline-item {
+        position: relative;
+        margin-bottom: 48px;
+      }
+      .timeline-dot {
+        position: absolute;
+        left: -28px;
+        top: 24px;
+        width: 14px;
+        height: 14px;
+        background: var(--accent-gold);
+        border-radius: 50%;
+        box-shadow: 0 0 10px var(--accent-gold);
+      }
+      .exp-header {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .exp-date {
+        color: var(--accent-gold);
+        font-family: monospace;
+      }
+
+      .project-highlight {
+        background: linear-gradient(
+          135deg,
+          rgba(157, 78, 221, 0.1),
+          rgba(212, 175, 55, 0.1)
+        );
+      }
+      .project-logo {
+        text-align: center;
+      }
+      .project-logo img {
+        max-width: 180px;
+        filter: drop-shadow(0 0 20px var(--accent-gold));
+      }
+
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 24px;
+        text-align: center;
+      }
+
+      footer {
+        text-align: center;
+        padding: 32px;
+        border-top: 1px solid var(--border-light);
+        color: var(--text-secondary);
+        font-size: 0.8rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+          gap: 40px;
+        }
+        .hero-desc {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .btn-group {
+          justify-content: center;
+        }
+        .nav-links {
+          display: none;
+        }
+        .container {
+          padding: 0 20px;
+        }
+        section {
+          padding: 80px 0;
+        }
+        .about-highlight {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .hero {
+          padding-top: 80px;
+        }
+      }
+      @media (max-width: 480px) {
+        .navbar {
+          top: 16px;
+          left: 16px;
+          right: 16px;
+          padding: 6px 16px;
+        }
+        .logo {
+          font-size: 1.1rem;
+        }
+        .hero {
+          padding-top: 70px;
+        }
+      }
+
+      .icon-text {
+        margin-right: 8px;
+        color: var(--accent-gold);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+      <div class="loader-content">
+        <div class="loader-circle"></div>
+        <div class="loader-text">CARGANDO</div>
+      </div>
+    </div>
+
+    <canvas id="particlesCanvas" class="particles-bg"></canvas>
+
+    <nav class="navbar">
+      <div class="logo">HG</div>
+      <ul class="nav-links">
+        <li><a href="#home" data-nav>Inicio</a></li>
+        <li><a href="#about" data-nav>Sobre mí</a></li>
+        <li><a href="#skills" data-nav>Habilidades</a></li>
+        <li><a href="#experience" data-nav>Experiencia</a></li>
+        <li><a href="#projects" data-nav>Proyectos</a></li>
+        <li><a href="#contact" data-nav>Contacto</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div class="lang-selector" id="langSelector"></div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="home" class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <h1>
+                <span class="gradient-text" id="heroName">Hugo Gallego</span
+                ><br /><span id="heroTitle">Desarrollador & Soporte IT</span>
+              </h1>
+              <div class="hero-role" id="heroRole">
+                Java/Android · VoIP · Automatización
+              </div>
+              <p class="hero-desc" id="heroDesc">
+                Técnico Superior DAM con experiencia real en desarrollo Android,
+                bases de datos y soporte IT. Tres prácticas profesionales
+                incluyendo Erasmus+ en Berlín, donde adquirí competencias en
+                entornos multiculturales y técnicos de vanguardia. Me
+                especializo en crear soluciones eficientes, desde aplicaciones
+                nativas hasta la migración de infraestructuras de
+                comunicaciones.
+              </p>
+              <div class="btn-group">
+                <a href="#contact" class="btn btn-primary" id="contactBtn"
+                  >Contactar →</a
+                >
+                <a href="#projects" class="btn btn-outline" id="projectsBtn"
+                  >Ver proyectos ↓</a
+                >
+              </div>
+            </div>
+            <div class="hero-photo">
+              <img
+                src="perfil.jpg"
+                alt="Foto de perfil de Hugo Gallego"
+                onerror="
+                  this.src = 'https://placehold.co/400x400?text=Hugo+Gallego'
+                "
+              />
+            </div>
+          </div>
+          <div class="scroll-indicator">
+            <div class="mouse"></div>
+            <span>Scroll</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <div class="section-badge" id="aboutBadge">// SOBRE MÍ</div>
+          <h2 id="aboutTitle">
+            Conoce al <span class="gradient-text">profesional</span>
+          </h2>
+
+          <div class="about-elegant">
+            <div class="about-highlight">
+              <div class="glass-card about-feature">
+                <i class="fas fa-mobile-alt"></i>
+                <h3 id="aboutCard1Title">Android nativo</h3>
+                <p id="aboutCard1Desc">
+                  Java, SQLite, GameView, Canvas. Juego rítmico "Rhythm Dash"
+                  como TFG.
+                </p>
+              </div>
+              <div class="glass-card about-feature">
+                <i class="fas fa-network-wired"></i>
+                <h3 id="aboutCard2Title">Soporte & VoIP</h3>
+                <p id="aboutCard2Desc">
+                  Migración 3CX→Yeastar, gestión de incidencias, documentación
+                  técnica.
+                </p>
+              </div>
+              <div class="glass-card about-feature">
+                <i class="fas fa-globe"></i>
+                <h3 id="aboutCard3Title">Erasmus+ Berlín</h3>
+                <p id="aboutCard3Desc">
+                  Experiencia internacional en inglés, soporte hardware/software
+                  en Technik Phone Berlin.
+                </p>
+              </div>
+            </div>
+
+            <div class="glass-card about-bio">
+              <p id="aboutExtended">
+                Soy una persona apasionada por la tecnología desde muy joven,
+                con una mentalidad resolutiva y metódica. Mi formación como
+                Técnico Superior en Desarrollo de Aplicaciones Multiplataforma
+                me ha proporcionado una base sólida en programación, mientras
+                que mis prácticas profesionales me han permitido aplicar esos
+                conocimientos en entornos reales, colaborando con equipos
+                multidisciplinares y atendiendo directamente a clientes.
+              </p>
+              <p id="aboutExtended2">
+                Disfruto especialmente desarrollando soluciones que simplifican
+                procesos complejos, ya sea a través de una app móvil bien
+                diseñada o de una infraestructura de comunicaciones optimizada.
+                Fuera del código, me mantengo actualizado con las últimas
+                tendencias tecnológicas y practico idiomas para seguir creciendo
+                profesionalmente. Creo firmemente que la tecnología debe estar
+                al servicio de las personas, y por eso cada proyecto lo abordo
+                con empatía y enfoque en resultados tangibles.
+              </p>
+              <div class="about-signature">
+                — Hugo Gallego, entusiasta de la innovación
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="container">
+          <div class="section-badge" id="skillsBadge">02 / HABILIDADES</div>
+          <h2 id="skillsTitle">
+            Stack <span class="gradient-text">técnico</span>
+          </h2>
+          <div class="skills-grid">
+            <div class="glass-card">
+              <i class="fas fa-code icon-text"></i>
+              <h3 id="skillDevTitle">Desarrollo</h3>
+              <div id="skillsDevList"></div>
+            </div>
+            <div class="glass-card">
+              <i class="fas fa-server icon-text"></i>
+              <h3 id="skillSysTitle">Sistemas & VoIP</h3>
+              <div id="skillsSysList"></div>
+            </div>
+            <div class="glass-card">
+              <i class="fas fa-language icon-text"></i>
+              <h3 id="skillLangTitle">Idiomas</h3>
+              <div id="langProgress"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="container">
+          <div class="section-badge" id="expBadge">03 / TRAYECTORIA</div>
+          <h2 id="expTitle">
+            Experiencia <span class="gradient-text">profesional</span>
+          </h2>
+          <div class="timeline" id="timelineContainer"></div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="container">
+          <div class="section-badge" id="projectBadge">
+            04 / PROYECTO DESTACADO
+          </div>
+          <h2 id="projectTitle">
+            Rhythm <span class="gradient-text">Dash</span>
+          </h2>
+          <div class="glass-card project-highlight">
+            <div
+              style="
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 40px;
+                align-items: center;
+              "
+            >
+              <div>
+                <p id="projectDesc"></p>
+                <div id="projectTech" style="margin: 20px 0"></div>
+                <a
+                  href="https://github.com/Rhythm-Dash"
+                  target="_blank"
+                  class="btn btn-primary"
+                  id="projectBtn"
+                  >Ver repositorio →</a
+                >
+              </div>
+              <div class="project-logo">
+                <img
+                  src="ic_logo.png"
+                  alt="Logo Rhythm Dash"
+                  onerror="
+                    this.src = 'https://placehold.co/180x180?text=Rhythm+Dash'
+                  "
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="section-badge" id="contactBadge">05 / CONTACTO</div>
+          <h2 id="contactTitle">¿Hablamos?</h2>
+          <div class="contact-grid">
+            <div class="glass-card">
+              <i
+                class="fas fa-envelope icon-text"
+                style="font-size: 1.5rem"
+              ></i>
+              <h3>Email</h3>
+              <a
+                href="mailto:hugogalle006@gmail.com"
+                style="color: var(--accent-gold)"
+                >hugogalle006@gmail.com</a
+              >
+            </div>
+            <div class="glass-card">
+              <i
+                class="fas fa-phone-alt icon-text"
+                style="font-size: 1.5rem"
+              ></i>
+              <h3>Teléfono</h3>
+              <a href="tel:+34618657123" style="color: var(--accent-gold)"
+                >+34 618 657 123</a
+              >
+            </div>
+            <div class="glass-card">
+              <i
+                class="fab fa-linkedin icon-text"
+                style="font-size: 1.5rem"
+              ></i>
+              <h3>LinkedIn</h3>
+              <a
+                href="https://linkedin.com/in/hugo-alberto-gallego"
+                target="_blank"
+                style="color: var(--accent-gold)"
+                >linkedin.com/in/hugo-alberto-gallego</a
+              >
+            </div>
+            <div class="glass-card">
+              <i class="fab fa-github icon-text" style="font-size: 1.5rem"></i>
+              <h3>GitHub</h3>
+              <a
+                href="https://github.com/Rhythm-Dash"
+                target="_blank"
+                style="color: var(--accent-gold)"
+                >github.com/Rhythm-Dash</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p id="footerCopy">
+          © 2026 Hugo Alberto Gallego Crespo · Hecho con precisión y dedicación
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      const translations = {
+        es: {
+          heroName: "Hugo Gallego",
+          heroTitle: "Desarrollador & Soporte IT",
+          heroRole: "Java/Android · VoIP · Automatización",
+          heroDesc:
+            "Técnico Superior DAM con experiencia real en desarrollo Android, bases de datos y soporte IT. Tres prácticas profesionales incluyendo Erasmus+ en Berlín, donde adquirí competencias en entornos multiculturales y técnicos de vanguardia. Me especializo en crear soluciones eficientes, desde aplicaciones nativas hasta la migración de infraestructuras de comunicaciones.",
+          aboutBadge: "// SOBRE MÍ",
+          aboutTitle:
+            "Conoce al <span class='gradient-text'>profesional</span>",
+          aboutCard1Title: "Android nativo",
+          aboutCard1Desc:
+            "Java, SQLite, GameView, Canvas. Juego rítmico 'Rhythm Dash' como TFG.",
+          aboutCard2Title: "Soporte & VoIP",
+          aboutCard2Desc:
+            "Migración 3CX→Yeastar, gestión de incidencias, documentación técnica.",
+          aboutCard3Title: "Erasmus+ Berlín",
+          aboutCard3Desc:
+            "Experiencia internacional en inglés, soporte hardware/software en Technik Phone Berlin.",
+          aboutExtended:
+            "Soy una persona apasionada por la tecnología desde muy joven, con una mentalidad resolutiva y metódica. Mi formación como Técnico Superior en Desarrollo de Aplicaciones Multiplataforma me ha proporcionado una base sólida en programación, mientras que mis prácticas profesionales me han permitido aplicar esos conocimientos en entornos reales, colaborando con equipos multidisciplinares y atendiendo directamente a clientes.",
+          aboutExtended2:
+            "Disfruto especialmente desarrollando soluciones que simplifican procesos complejos, ya sea a través de una app móvil bien diseñada o de una infraestructura de comunicaciones optimizada. Fuera del código, me mantengo actualizado con las últimas tendencias tecnológicas y practico idiomas para seguir creciendo profesionalmente. Creo firmemente que la tecnología debe estar al servicio de las personas, y por eso cada proyecto lo abordo con empatía y enfoque en resultados tangibles.",
+          aboutSignature: "— Hugo Gallego, entusiasta de la innovación",
+          skillsBadge: "02 / HABILIDADES",
+          skillsTitle: "Stack <span class='gradient-text'>técnico</span>",
+          skillDevTitle: "Desarrollo",
+          skillSysTitle: "Sistemas & VoIP",
+          skillLangTitle: "Idiomas",
+          skillsDevList: [
+            "Java",
+            "Android Studio",
+            "SQLite",
+            "Git",
+            "Python",
+            "JavaScript",
+            "HTML/CSS",
+          ],
+          skillsSysList: [
+            "Linux",
+            "Windows",
+            "3CX",
+            "Yeastar",
+            "KeePass",
+            "LAN",
+            "VoIP",
+          ],
+          langEs: "Español nativo",
+          langEn: "Inglés B1 - Intermedio",
+          langDe: "Alemán básico (Erasmus+)",
+          expBadge: "03 / TRAYECTORIA",
+          expTitle:
+            "Experiencia <span class='gradient-text'>profesional</span>",
+          experiences: [
+            {
+              title: "Técnico Soporte IT (Prácticas)",
+              company: "Vertical Ibérica · Madrid",
+              date: "Mar - May 2026",
+              bullets: [
+                "Atención de incidencias técnicas diarias por teléfono, registro y cierre en CRM.",
+                "Migración de centralitas 3CX a Yeastar: extensiones, colas, reglas de enrutamiento.",
+                "Gestión de más de 70 credenciales y backups en KeePass; inventario en Excel.",
+                "Soporte, mantenimiento y control de stock de hardware.",
+              ],
+            },
+            {
+              title: "Desarrollador en Prácticas",
+              company: "NaturPrint · Alcorcón",
+              date: "Abr - May 2025",
+              bullets: [
+                "Co-desarrollo de app interna para automatizar la facturación (Java + SQL).",
+                "Implementación de módulo de facturas PDF (iTextSharp) y envío automático por SMTP.",
+                "Diseño del modelo de datos y validación de consultas SQL.",
+                "Reuniones de seguimiento con el cliente para ajuste de requisitos.",
+              ],
+            },
+            {
+              title: "Técnico IT · Erasmus+",
+              company: "Technik Phone Berlin · Alemania",
+              date: "Mar - Jun 2024",
+              bullets: [
+                "Diagnóstico y resolución de averías hardware en entorno internacional (inglés).",
+                "Instalación y configuración de Windows/Linux y redes LAN; soporte a usuarios.",
+                "Administración de plataformas CMS y e-learning en entorno anglófono.",
+                "Documentación de procesos y colaboración en mantenimiento de equipos.",
+              ],
+            },
+          ],
+          projectBadge: "04 / PROYECTO DESTACADO",
+          projectTitle: "Rhythm <span class='gradient-text'>Dash</span>",
+          projectDesc:
+            "Juego Android estilo plataforma rítmica, desarrollado como TFG de DAM. Implementa físicas en tiempo real, obstáculos sincronizados con el BPM, sistema de puntuación y persistencia en SQLite. Arquitectura MVC, Java nativo, Canvas y procesamiento de audio.",
+          projectTech: [
+            "Android",
+            "Java",
+            "SQLite",
+            "GameView",
+            "Canvas",
+            "Audio DSP",
+          ],
+          projectBtn: "Ver repositorio →",
+          contactBadge: "05 / CONTACTO",
+          contactTitle: "¿Hablamos?",
+          footerCopy:
+            "© 2026 Hugo Alberto Gallego Crespo · Hecho con precisión y dedicación",
+          contactBtn: "Contactar →",
+          projectsBtn: "Ver proyectos ↓",
+        },
+        en: {
+          heroName: "Hugo Gallego",
+          heroTitle: "Developer & IT Support",
+          heroRole: "Java/Android · VoIP · Automation",
+          heroDesc:
+            "DAM graduate with hands-on experience in Android development, databases and IT support. Three internships including Erasmus+ in Berlin, where I gained skills in multicultural environments and cutting-edge technology. I specialize in creating efficient solutions, from native apps to communication infrastructure migration.",
+          aboutBadge: "// ABOUT ME",
+          aboutTitle:
+            "Meet the <span class='gradient-text'>professional</span>",
+          aboutCard1Title: "Native Android",
+          aboutCard1Desc:
+            "Java, SQLite, GameView, Canvas. 'Rhythm Dash' rhythm game as final project.",
+          aboutCard2Title: "Support & VoIP",
+          aboutCard2Desc:
+            "3CX→Yeastar migration, incident management, technical documentation.",
+          aboutCard3Title: "Erasmus+ Berlin",
+          aboutCard3Desc:
+            "International experience in English, hardware/software support at Technik Phone Berlin.",
+          aboutExtended:
+            "I am passionate about technology from an early age, with a problem-solving and methodical mindset. My training as a Higher Technician in Multiplatform Application Development has given me a solid foundation in programming, while my professional internships have allowed me to apply that knowledge in real environments, collaborating with multidisciplinary teams and directly assisting clients.",
+          aboutExtended2:
+            "I especially enjoy developing solutions that simplify complex processes, whether through a well-designed mobile app or an optimized communications infrastructure. Outside of coding, I keep up with the latest tech trends and practice languages to keep growing professionally. I firmly believe that technology should serve people, so I approach every project with empathy and a focus on tangible results.",
+          aboutSignature: "— Hugo Gallego, innovation enthusiast",
+          skillsBadge: "02 / SKILLS",
+          skillsTitle: "Tech <span class='gradient-text'>stack</span>",
+          skillDevTitle: "Development",
+          skillSysTitle: "Systems & VoIP",
+          skillLangTitle: "Languages",
+          skillsDevList: [
+            "Java",
+            "Android Studio",
+            "SQLite",
+            "Git",
+            "Python",
+            "JavaScript",
+            "HTML/CSS",
+          ],
+          skillsSysList: [
+            "Linux",
+            "Windows",
+            "3CX",
+            "Yeastar",
+            "KeePass",
+            "LAN",
+            "VoIP",
+          ],
+          langEs: "Spanish native",
+          langEn: "English B1 - Intermediate",
+          langDe: "German basic (Erasmus+)",
+          expBadge: "03 / EXPERIENCE",
+          expTitle:
+            "Professional <span class='gradient-text'>experience</span>",
+          experiences: [
+            {
+              title: "IT Support Intern",
+              company: "Vertical Ibérica · Madrid",
+              date: "Sep 2025 - Feb 2026",
+              bullets: [
+                "Handling ~15 daily technical incidents by phone, CRM registration and closure.",
+                "Migration of 3CX to Yeastar phone systems: extensions, queues, routing rules.",
+                "Management of over 70 credentials and backups in KeePass; inventory in Excel.",
+                "Hardware support, maintenance and stock control.",
+              ],
+            },
+            {
+              title: "Developer Intern",
+              company: "NaturPrint · Alcorcón",
+              date: "Apr - May 2025",
+              bullets: [
+                "Co-developed internal app to automate invoicing (Java + SQL).",
+                "Implementation of PDF invoice module (iTextSharp) and automated email sending via SMTP.",
+                "Data model design and SQL query validation.",
+                "Client follow-up meetings for requirement adjustments.",
+              ],
+            },
+            {
+              title: "IT Technician · Erasmus+",
+              company: "Technik Phone Berlin · Germany",
+              date: "Mar - Jun 2024",
+              bullets: [
+                "Hardware troubleshooting and repair in an international environment (English).",
+                "Installation and configuration of Windows/Linux and LAN networks; user support.",
+                "Administration of CMS and e-learning platforms in an English-speaking environment.",
+                "Process documentation and collaboration in equipment maintenance.",
+              ],
+            },
+          ],
+          projectBadge: "04 / FEATURED PROJECT",
+          projectTitle: "Rhythm <span class='gradient-text'>Dash</span>",
+          projectDesc:
+            "Android rhythm-platformer game, developed as my DAM final project. Real-time physics, BPM-synced obstacles, scoring system and SQLite persistence. MVC architecture, native Java, Canvas and audio processing.",
+          projectTech: [
+            "Android",
+            "Java",
+            "SQLite",
+            "GameView",
+            "Canvas",
+            "Audio DSP",
+          ],
+          projectBtn: "View repository →",
+          contactBadge: "05 / CONTACT",
+          contactTitle: "Let's talk?",
+          footerCopy:
+            "© 2026 Hugo Alberto Gallego Crespo · Built with precision and dedication",
+          contactBtn: "Contact me →",
+          projectsBtn: "View projects ↓",
+        },
+        de: {
+          heroName: "Hugo Gallego",
+          heroTitle: "Entwickler & IT-Support",
+          heroRole: "Java/Android · VoIP · Automatisierung",
+          heroDesc:
+            "Staatlich geprüfter Techniker für Multiplattform-Entwicklung mit praktischer Erfahrung in Android, Datenbanken und IT-Support. Drei Praktika inklusive Erasmus+ in Berlin, wo ich Kompetenzen in multikulturellen Umgebungen und modernster Technologie erwarb. Ich spezialisiere mich auf effiziente Lösungen, von nativen Apps bis zur Migration von Kommunikationsinfrastrukturen.",
+          aboutBadge: "// ÜBER MICH",
+          aboutTitle:
+            "Lernen Sie den <span class='gradient-text'>Profi</span> kennen",
+          aboutCard1Title: "Android nativ",
+          aboutCard1Desc:
+            "Java, SQLite, GameView, Canvas. Rhythmus-Spiel 'Rhythm Dash' als Abschlussprojekt.",
+          aboutCard2Title: "Support & VoIP",
+          aboutCard2Desc:
+            "3CX→Yeastar Migration, Incident-Management, technische Dokumentation.",
+          aboutCard3Title: "Erasmus+ Berlin",
+          aboutCard3Desc:
+            "Internationale Erfahrung auf Englisch, Hardware/Software-Support bei Technik Phone Berlin.",
+          aboutExtended:
+            "Ich bin seit meiner Jugend technikbegeistert, mit einer lösungsorientierten und methodischen Denkweise. Meine Ausbildung zum Staatlich geprüften Techniker für Multiplattform-Entwicklung hat mir eine solide Programmiergrundlage gegeben, während meine Praktika es mir ermöglicht haben, dieses Wissen in realen Umgebungen anzuwenden, mit multidisziplinären Teams zusammenzuarbeiten und Kunden direkt zu betreuen.",
+          aboutExtended2:
+            "Besonders gerne entwickle ich Lösungen, die komplexe Prozesse vereinfachen, sei es durch eine gut gestaltete mobile App oder eine optimierte Kommunikationsinfrastruktur. Außerhalb des Programmierens bleibe ich auf dem neuesten Stand der Technik und übe Sprachen, um beruflich weiterzukommen. Ich glaube fest daran, dass Technologie den Menschen dienen sollte, daher gehe ich jedes Projekt mit Empathie und Fokus auf greifbare Ergebnisse an.",
+          aboutSignature: "— Hugo Gallego, Innovationsenthusiast",
+          skillsBadge: "02 / KENNTNISSE",
+          skillsTitle: "Tech-<span class='gradient-text'>Stack</span>",
+          skillDevTitle: "Entwicklung",
+          skillSysTitle: "Systeme & VoIP",
+          skillLangTitle: "Sprachen",
+          skillsDevList: [
+            "Java",
+            "Android Studio",
+            "SQLite",
+            "Git",
+            "Python",
+            "JavaScript",
+            "HTML/CSS",
+          ],
+          skillsSysList: [
+            "Linux",
+            "Windows",
+            "3CX",
+            "Yeastar",
+            "KeePass",
+            "LAN",
+            "VoIP",
+          ],
+          langEs: "Spanisch Muttersprache",
+          langEn: "Englisch B1 - Mittelstufe",
+          langDe: "Deutsch Grundkenntnisse (Erasmus+)",
+          expBadge: "03 / BERUFSERFAHRUNG",
+          expTitle: "Berufliche <span class='gradient-text'>Erfahrung</span>",
+          experiences: [
+            {
+              title: "IT-Support Praktikant",
+              company: "Vertical Ibérica · Madrid",
+              date: "Sep 2025 - Feb 2026",
+              bullets: [
+                "Bearbeitung von etwa 15 täglichen technischen Vorfällen per Telefon, CRM-Registrierung.",
+                "Migration von 3CX zu Yeastar-Telefonanlagen: Erweiterungen, Warteschlangen, Routing-Regeln.",
+                "Verwaltung von über 70 Zugangsdaten und Backups in KeePass; Inventar in Excel.",
+                "Hardware-Support, Wartung und Bestandskontrolle.",
+              ],
+            },
+            {
+              title: "Entwickler Praktikant",
+              company: "NaturPrint · Alcorcón",
+              date: "Apr - Mai 2025",
+              bullets: [
+                "Mitentwicklung einer internen App zur Automatisierung der Rechnungsstellung (Java + SQL).",
+                "Implementierung von PDF-Rechnungsmodul (iTextSharp) und automatischem E-Mail-Versand per SMTP.",
+                "Datenmodell-Design und SQL-Query-Validierung.",
+                "Kunden-Follow-up-Treffen zur Anpassung der Anforderungen.",
+              ],
+            },
+            {
+              title: "IT-Techniker · Erasmus+",
+              company: "Technik Phone Berlin · Deutschland",
+              date: "Mär - Jun 2024",
+              bullets: [
+                "Hardware-Fehlerbehebung und Reparatur in einer internationalen Umgebung (Englisch).",
+                "Installation und Konfiguration von Windows/Linux und LAN-Netzwerken; Benutzer-Support.",
+                "Verwaltung von CMS- und E-Learning-Plattformen in englischsprachiger Umgebung.",
+                "Prozessdokumentation und Zusammenarbeit bei der Gerätewartung.",
+              ],
+            },
+          ],
+          projectBadge: "04 / SCHLÜSSELPROJEKT",
+          projectTitle: "Rhythm <span class='gradient-text'>Dash</span>",
+          projectDesc:
+            "Android-Rhythmus-Plattformer, entwickelt als Abschlussprojekt für DAM. Echtzeitphysik, BPM-synchrone Hindernisse, Punktesystem und SQLite-Persistenz. MVC-Architektur, natives Java, Canvas und Audioverarbeitung.",
+          projectTech: [
+            "Android",
+            "Java",
+            "SQLite",
+            "GameView",
+            "Canvas",
+            "Audio DSP",
+          ],
+          projectBtn: "Repository ansehen →",
+          contactBadge: "05 / KONTAKT",
+          contactTitle: "Reden wir?",
+          footerCopy:
+            "© 2026 Hugo Alberto Gallego Crespo · Mit Präzision und Hingabe erstellt",
+          contactBtn: "Kontaktieren →",
+          projectsBtn: "Projekte ansehen ↓",
+        },
+      };
+
+      let currentLang = "es";
+
+      function applyLanguage(lang) {
+        const t = translations[lang];
+        if (!t) return;
+
+        document.getElementById("heroName").innerHTML = t.heroName;
+        document.getElementById("heroTitle").innerHTML = t.heroTitle;
+        document.getElementById("heroRole").innerText = t.heroRole;
+        document.getElementById("heroDesc").innerText = t.heroDesc;
+
+        document.getElementById("aboutBadge").innerText = t.aboutBadge;
+        document.getElementById("aboutTitle").innerHTML = t.aboutTitle;
+        document.getElementById("aboutCard1Title").innerText =
+          t.aboutCard1Title;
+        document.getElementById("aboutCard1Desc").innerText = t.aboutCard1Desc;
+        document.getElementById("aboutCard2Title").innerText =
+          t.aboutCard2Title;
+        document.getElementById("aboutCard2Desc").innerText = t.aboutCard2Desc;
+        document.getElementById("aboutCard3Title").innerText =
+          t.aboutCard3Title;
+        document.getElementById("aboutCard3Desc").innerText = t.aboutCard3Desc;
+        document.getElementById("aboutExtended").innerText = t.aboutExtended;
+        document.getElementById("aboutExtended2").innerText = t.aboutExtended2;
+        const signatureEl = document.querySelector(".about-signature");
+        if (signatureEl) signatureEl.innerText = t.aboutSignature;
+
+        document.getElementById("skillsBadge").innerText = t.skillsBadge;
+        document.getElementById("skillsTitle").innerHTML = t.skillsTitle;
+        document.getElementById("skillDevTitle").innerText = t.skillDevTitle;
+        document.getElementById("skillSysTitle").innerText = t.skillSysTitle;
+        document.getElementById("skillLangTitle").innerText = t.skillLangTitle;
+        document.getElementById("skillsDevList").innerHTML = t.skillsDevList
+          .map((s) => `<span class="skill-tag">${s}</span>`)
+          .join("");
+        document.getElementById("skillsSysList").innerHTML = t.skillsSysList
+          .map((s) => `<span class="skill-tag">${s}</span>`)
+          .join("");
+        document.getElementById("langProgress").innerHTML = `
+      <div><i class="fas fa-comment"></i> ${t.langEs}<div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div></div>
+      <div><i class="fas fa-comment"></i> ${t.langEn}<div class="progress-bar"><div class="progress-fill" style="width:65%"></div></div></div>
+      <div><i class="fas fa-comment"></i> ${t.langDe}<div class="progress-bar"><div class="progress-fill" style="width:35%"></div></div></div>
+    `;
+
+        document.getElementById("expBadge").innerText = t.expBadge;
+        document.getElementById("expTitle").innerHTML = t.expTitle;
+        const timeline = document.getElementById("timelineContainer");
+        timeline.innerHTML = t.experiences
+          .map(
+            (exp) => `
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="glass-card">
+          <div class="exp-header">
+            <h3>${exp.title}</h3>
+            <span class="exp-date">${exp.date}</span>
+          </div>
+          <p class="exp-company" style="color: var(--accent-gold); margin-bottom: 12px;">${exp.company}</p>
+          <ul style="list-style: none;">
+            ${exp.bullets.map((b) => `<li style="margin-bottom: 8px; padding-left: 20px; position: relative;"><span style="position: absolute; left: 0; color: var(--accent-gold);">▸</span> ${b}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+    `,
+          )
+          .join("");
+
+        document.getElementById("projectBadge").innerText = t.projectBadge;
+        document.getElementById("projectTitle").innerHTML = t.projectTitle;
+        document.getElementById("projectDesc").innerText = t.projectDesc;
+        document.getElementById("projectTech").innerHTML = t.projectTech
+          .map((tag) => `<span class="skill-tag">${tag}</span>`)
+          .join("");
+        document.getElementById("projectBtn").innerText = t.projectBtn;
+
+        document.getElementById("contactBadge").innerText = t.contactBadge;
+        document.getElementById("contactTitle").innerHTML = t.contactTitle;
+        document.getElementById("footerCopy").innerText = t.footerCopy;
+        document.getElementById("contactBtn").innerText = t.contactBtn;
+        document.getElementById("projectsBtn").innerText = t.projectsBtn;
+
+        document
+          .querySelectorAll(".lang-btn")
+          .forEach((btn) => btn.classList.remove("active"));
+        document
+          .querySelector(`.lang-btn[data-lang="${lang}"]`)
+          .classList.add("active");
+        localStorage.setItem("preferredLang", lang);
+      }
+
+      function initLanguageSelector() {
+        const selector = document.getElementById("langSelector");
+        selector.innerHTML = `
+      <button class="lang-btn" data-lang="es"><img src="https://flagcdn.com/w40/es.png" alt="Español" width="24"></button>
+      <button class="lang-btn" data-lang="en"><img src="https://flagcdn.com/w40/gb.png" alt="English" width="24"></button>
+      <button class="lang-btn" data-lang="de"><img src="https://flagcdn.com/w40/de.png" alt="Deutsch" width="24"></button>
+    `;
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const lang = btn.getAttribute("data-lang");
+            currentLang = lang;
+            applyLanguage(lang);
+          });
+        });
+        const savedLang =
+          localStorage.getItem("preferredLang") ||
+          navigator.language.slice(0, 2);
+        if (savedLang === "es" || savedLang === "en" || savedLang === "de")
+          currentLang = savedLang;
+        applyLanguage(currentLang);
+      }
+
+      const canvas = document.getElementById("particlesCanvas");
+      const ctx = canvas.getContext("2d");
+      let particles = [];
+
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+
+      function createParticles() {
+        particles = [];
+        for (let i = 0; i < 100; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 2 + 1,
+            alpha: Math.random() * 0.5,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
+          });
+        }
+      }
+
+      function drawParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+          if (p.y < 0) p.y = canvas.height;
+          if (p.y > canvas.height) p.y = 0;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha * 0.5})`;
+          ctx.fill();
+        });
+        requestAnimationFrame(drawParticles);
+      }
+
+      window.addEventListener("resize", () => {
+        resizeCanvas();
+        createParticles();
+      });
+      resizeCanvas();
+      createParticles();
+      drawParticles();
+
+      const revealElements = document.querySelectorAll(
+        ".glass-card, .hero-grid, .timeline-item, .about-feature, .about-bio",
+      );
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.style.opacity = "1";
+              entry.target.style.transform = "translateY(0)";
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: "0px 0px -20px 0px" },
+      );
+
+      revealElements.forEach((el) => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(30px)";
+        el.style.transition =
+          "opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1)";
+        observer.observe(el);
+      });
+
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          document.getElementById("loader").classList.add("hidden");
+        }, 1200);
+        initLanguageSelector();
+      });
+
+      document.querySelectorAll("[data-nav]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute("href").slice(1);
+          const target = document.getElementById(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+      });
+
+      const sections = document.querySelectorAll("section");
+      const navLinks = document.querySelectorAll(".nav-links a");
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const id = entry.target.getAttribute("id");
+              navLinks.forEach((link) => {
+                link.classList.remove("active");
+                if (link.getAttribute("href") === `#${id}`)
+                  link.classList.add("active");
+              });
+            }
+          });
+        },
+        { threshold: 0.4 },
+      );
+      sections.forEach((s) => sectionObserver.observe(s));
+
+      const progressObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const fills = entry.target.querySelectorAll(".progress-fill");
+              fills.forEach((fill) => {
+                const width = fill.style.width;
+                if (width === "0%" || !width) {
+                  fill.style.width =
+                    fill.parentElement.parentElement.querySelector(
+                      ".progress-fill",
+                    )?.style.width || "100%";
+                }
+              });
+              progressObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 },
+      );
+
+      document.querySelectorAll(".glass-card").forEach((card) => {
+        progressObserver.observe(card);
+      });
+
+      const konamiCode = [
+        "ArrowUp",
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowLeft",
+        "ArrowRight",
+        "b",
+        "a",
+      ];
+      let konamiIndex = 0;
+      document.addEventListener("keydown", (e) => {
+        if (e.key === konamiCode[konamiIndex]) {
+          konamiIndex++;
+          if (konamiIndex === konamiCode.length) {
+            console.log(
+              "%c🚀 CV de Hugo Gallego - ¡Has encontrado el easter egg! 🎉",
+              "color: #D4AF37; font-size: 16px; font-weight: bold;",
+            );
+            alert(
+              "🎉 ¡Bienvenido al easter egg de Hugo Gallego! 🎉\n\n¿Buscas talento? Escríbeme a hugogalle006@gmail.com",
+            );
+            konamiIndex = 0;
+          }
+        } else {
+          konamiIndex = 0;
+        }
+      });
+    </script>
+  </body>
+</html>
